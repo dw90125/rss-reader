@@ -1,0 +1,12 @@
+.share-buttons {
+  min-width: unset;
+}
+
+.share-button {
+  aspect-ratio: 1;
+  display: grid;
+}
+
+.share-button::after {
+  display: none !important;
+}

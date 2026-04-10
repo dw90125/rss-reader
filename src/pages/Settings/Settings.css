@@ -1,0 +1,10 @@
+input::placeholder,
+textarea::placeholder {
+  opacity: 0.6;
+  color: #bbb !important;
+}
+
+input:focus::placeholder,
+textarea:focus::placeholder {
+  color: transparent !important;
+}
