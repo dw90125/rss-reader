@@ -6,38 +6,12 @@ import { useFeeds } from './useFeeds';
 export const useRSS = () => {
     const { feeds } = useFeeds();
     const [items, setItems] = useState<RSSItem[]>([]);
-    const [loading, setLoading] = useState<boolean>(false);
+    const [loading, setLoading] = useState<boolean>(feeds.length > 0);
     const [error, setError] = useState<string | null>(null);
 
-    /*
     useEffect(() => {
-        if (!url) return;
+        const controller = new AbortController();
 
-        const fetchFeed = async () => {
-            setLoading(true);
-            setError(null);
-            try {
-                const response = await axios.get<RSSResponse>(
-                    `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}`
-                );
-
-                if (response.data.status === 'ok') {
-                    setItems(response.data.items);
-                } else {
-                    setError('Failed to parse RSS feed.');
-                }
-            } catch (err) {
-                setError('Could not fetch the feed. Check the URL or your connection.');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchFeed();
-    }, [url]);
-    */
-
-    useEffect(() => {
         if (feeds.length === 0) {
             setItems([]);
             return;
@@ -47,11 +21,16 @@ export const useRSS = () => {
             setLoading(true);
             setError(null);
             try {
-                const requests = feeds.map(url =>
-                    axios.get<RSSResponse>(
-                        `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}`
-                    )
-                );
+                const requests = feeds.map(url => {
+                    const params = new URLSearchParams({
+                        rss_url: url
+                    }).toString();
+
+                    return axios.get<RSSResponse>(
+                        `https://api.rss2json.com/v1/api.json?${params}`, {
+                        signal: controller.signal
+                    })
+                });
 
                 const responses = await Promise.all(requests);
 
@@ -72,14 +51,22 @@ export const useRSS = () => {
                 );
 
                 setItems(aggregatedItems);
-            } catch {
-                setError('Could not fetch one or more feeds. Check your connection.');
+            } catch (err) {
+                if (axios.isCancel(err)) {
+                    console.log('Request canceled:', err.message);
+                } else {
+                    setError('Could not fetch one or more feeds. Check your connection.');
+                }
             } finally {
-                setLoading(false);
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
             }
         };
 
         fetchAllFeeds();
+
+        return () => controller.abort();
     }, [feeds]);
 
     return { items, loading, error };

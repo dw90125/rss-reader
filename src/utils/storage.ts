@@ -2,7 +2,7 @@ const FEED_KEY = 'rss_reader_feeds';
 
 // Default feeds if the user has none saved
 const DEFAULT_FEEDS = [
-    'https://www.nasa.gov/rss/dyn/breaking_news.rss'
+    'http://feeds.bbci.co.uk/news/rss.xml'
 ];
 
 export const getSavedFeeds = (): string[] => {

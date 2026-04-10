@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .devcontainer/devcontainer.json
 docker-compose.yml
+
+*.bak
+.env
