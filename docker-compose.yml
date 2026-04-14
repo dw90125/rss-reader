@@ -1,0 +1,14 @@
+services:
+  workspace:
+    hostname: workspace
+    image: node:22-bookworm
+    working_dir: /usr/src/rss-reader
+    ports:
+      - "${CLIENT_PORT:-5173}:5173"
+    volumes:
+      - .:/usr/src/rss-reader
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    tty: true
+    command: sleep infinity
+

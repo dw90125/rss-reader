@@ -1,0 +1,20 @@
+{
+  "name": "RSS Reader",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/usr/src/rss-reader",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "dsznajder.es7-react-js-snippets",
+        "typescript-hero.local-import-organizer"
+      ]
+    }
+  },
+  "remoteUser": "root"
+}
